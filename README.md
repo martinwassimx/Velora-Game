@@ -1,167 +1,154 @@
+<div align="center">
+
 # Velora
-### Daily Mission Game — XP, Coins, Streaks, and Admin Review
 
-![Next.js](https://img.shields.io/badge/Next.js-16-black?style=for-the-badge&logo=next.js)
-![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?style=for-the-badge&logo=typescript)
-![React](https://img.shields.io/badge/React-19-149eca?style=for-the-badge&logo=react)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind-4-38bdf8?style=for-the-badge&logo=tailwindcss)
-![Supabase](https://img.shields.io/badge/Supabase-Auth%20%2B%20Postgres-3ecf8e?style=for-the-badge&logo=supabase)
-![Vercel](https://img.shields.io/badge/Vercel-Ready-black?style=for-the-badge&logo=vercel)
-  
-> A daily mission game where players finish tasks, earn XP and coins, keep a streak, and climb a leaderboard. Admins review every submission. A new mission is published automatically every **24 hours**.
+### Gamified daily mission platform turning consistent action into RPG-style XP, coins, streaks, and admin-reviewed progress
 
----
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-22D3EE?style=for-the-badge&logo=vercel&logoColor=F4F7FF&labelColor=060B16)](https://velora-game-sigma.vercel.app)
+[![Next.js](https://img.shields.io/badge/Next.js-16-3B82F6?style=for-the-badge&logo=next.js&logoColor=F4F7FF&labelColor=060B16)](https://nextjs.org/)
+[![Supabase](https://img.shields.io/badge/Supabase-Auth%20%2B%20Postgres-10B981?style=for-the-badge&logo=supabase&logoColor=F4F7FF&labelColor=060B16)](https://supabase.com/)
+[![PWA](https://img.shields.io/badge/PWA-Installable-8B5CF6?style=for-the-badge&labelColor=060B16)](https://velora-game-sigma.vercel.app)
 
-# 📌 Project Overview
+[Live Demo](https://velora-game-sigma.vercel.app) · [Overview](#overview) · [Features](#features) · [Architecture](#architecture) · [Getting Started](#getting-started) · [Tech Stack](#tech-stack)
 
-Velora is a full-stack web game built as a portfolio project. Players sign in, complete missions, and get rewarded only after an admin approves the work. The browser never decides XP, coins, level, role, bans, or approvals.
-
-The system is built for:
-
-- Daily habit missions
-- Player progression with XP, coins, levels, and streaks
-- Admin review of photo and text submissions
-- Automatic mission publishing
-- A phone home-screen install
-
-### 🏆 Core loop
-
-| Step | What happens |
-|---|---|
-| A mission goes live | One new mission every 24 hours, or one an admin publishes |
-| The player submits | A note, and a photo when the mission requires it |
-| An admin reviews | Approve or reject, with optional bonus XP and coins |
-| Rewards are granted | XP, coins, streak, and achievements update on the server |
+</div>
 
 ---
 
-# 🗂 What the game includes
+## Overview
 
-- Home dashboard with level, XP, coins, and streak
-- Mission list and mission page
-- Photo submissions up to 5 MB (JPG, PNG, WEBP)
-- First-player bonus coins
-- First-player-only missions
-- Daily login coin calendar
-- Achievements
-- Leaderboard
-- Notifications
-- Coin reward catalog, with a coming-soon switch
-- Admin dashboard for users, missions, reviews, rewards, and logs
-- Phone install prompt for iPhone and Android
+**Velora** is a full-stack daily mission game built around real accountability. Players complete daily tasks, submit text or photo proof, keep streaks alive, and climb a leaderboard. Every reward—XP, coins, levels, roles, and approvals—is strictly computed and written **server-side**, never trusted from the browser. A new mission publishes automatically every **24 hours**.
+
+| Item | Value |
+| :--- | :--- |
+| **Auto Mission Cycle** | Every 24 hours (hourly Vercel cron) |
+| **Mission Rotation** | 16 built-in missions across 4 difficulties |
+| **Login Reward Cycle** | 7-day escalating coin calendar |
+| **Achievements** | 7 unlockable milestones |
+| **Upload Limits** | 5 MB mission proof · 2 MB avatars |
 
 ---
 
-# 🧠 Game systems
+## Features
 
-| System | How it works |
-|---|---|
-| Missions | Easy, Medium, Hard, or Legendary, with XP, coins, and a deadline |
-| Auto mission | A 16-mission rotation publishes one task every 24 hours |
-| First submit | The first player can earn extra coins set by the admin |
-| First only | A mission can close after the first submission |
-| Review | Approve or reject, including the admin's own submission |
-| Bonus | Optional extra XP and coins on approval |
-| Daily login | Coins for each day of a 7-day login cycle |
-| Rewards shop | Catalog of coin rewards. Closed while "coming soon" is on |
-| Security | Rewards are written only by server functions, not the browser |
+### Player Experience
+- **Home Dashboard**: Live level, XP progress bar, coin balance, streak tracker, and today's mission.
+- **Mission Submissions**: Text notes and photo proof uploads (JPG, PNG, WEBP up to 5 MB) stored in Supabase Storage.
+- **Daily Login Calendar**: Claim escalating coins across a 7-day cycle.
+- **Progression & Social**: Unlockable achievements, real-time notifications, and leaderboard ranked by XP, missions, coins, or streak.
+- **Reward Catalog & PWA**: Coin reward shop (with admin "coming soon" toggle) and installable home-screen experience for iOS & Android.
 
-### Default mission rewards
+### Admin Control Panel
+- **Review Queue**: Approve or reject submissions with optional bonus XP and coins.
+- **Mission Management**: Create, edit, duplicate, delete, and assign missions to everyone or specific players (including first-player bonus and first-only close modes).
+- **Platform Operations**: User roles, suspensions, password resets, reward cards with photos, achievement editor, notification sender, settings, and activity log.
+
+---
+
+## Game Systems
+
+### Core Loop
+
+| Step | What Happens |
+| :--- | :--- |
+| **1. Mission Live** | Auto-published every 24 hours from a 16-mission rotation, or manually by an admin |
+| **2. Player Submits** | Note plus optional/required photo proof |
+| **3. Admin Reviews** | Approve or reject, with optional bonus XP and coins |
+| **4. Server Rewards** | XP, coins, streak, and achievements granted strictly server-side |
+
+### Default Mission Rewards
 
 | Difficulty | XP | Coins |
-|---|---|---|
-| Easy | 25 | 10 |
-| Medium | 50 | 25 |
-| Hard | 100 | 50 |
-| Legendary | 200 | 100 |
+| :--- | :---: | :---: |
+| **Easy** | 25 | 10 |
+| **Medium** | 50 | 25 |
+| **Hard** | 100 | 50 |
+| **Legendary** | 200 | 100 |
 
 ### Achievements
 
 | Achievement | Requirement |
-|---|---|
-| First mission | 1 completed mission |
-| Ten missions | 10 completed missions |
-| Fifty missions | 50 completed missions |
-| Seven-day streak | Longest streak of 7 |
-| Streak legend | Longest streak of 30 |
-| Level 10 | Reach level 10 |
-| Coin collector | Earn 500 coins |
+| :--- | :--- |
+| **First mission** | 1 completed mission |
+| **Ten missions** | 10 completed missions |
+| **Fifty missions** | 50 completed missions |
+| **Seven-day streak** | Longest streak of 7 |
+| **Streak legend** | Longest streak of 30 |
+| **Level 10** | Reach level 10 |
+| **Coin collector** | Earn 500 coins |
 
 ---
 
-# 📂 Project Structure
+## Architecture
 
-```bash
-velora/
-
-├── src/app
-│   ├── (auth)                 login, register, password reset
-│   ├── (game)                 home, missions, rewards, ranks, profile
-│   ├── admin                  dashboard and management
-│   ├── api/daily-mission      24-hour mission publisher
-│   └── auth/callback
-│
-├── src/components             shells, forms, icons
-├── src/lib                    auth, actions, missions, rewards
-├── supabase/migrations        schema, security, storage
-├── public                     brand mark, PWA icons, service worker
-├── vercel.json                hourly cron
-└── README.md
+```text
+Velora-Game/
+├── src/
+│   ├── app/
+│   │   ├── (auth)/             # Login, register, password reset
+│   │   ├── (game)/             # Home, missions, rewards, ranks, profile
+│   │   ├── admin/              # Review queue & full management dashboard
+│   │   ├── api/daily-mission/  # 24-hour automated mission publisher
+│   │   └── auth/callback/      # Supabase OAuth/Auth callback
+│   ├── components/             # Shells, forms, and UI icons
+│   └── lib/                    # Auth, server actions, missions & rewards logic
+├── supabase/migrations/        # Schema, RLS security rules & storage setup
+├── public/                     # Brand mark, PWA icons & service worker
+└── vercel.json                 # Hourly cron schedule
 ```
 
 ---
 
-# 🚀 Quick Start
+## Tech Stack
 
-## 1️⃣ Clone Repository
+| Layer | Technology | Purpose |
+| :--- | :--- | :--- |
+| **Framework** | Next.js 16 (App Router) | Server actions, API routes & SSR |
+| **UI Library** | React 19 + Tailwind CSS 4 | Responsive mobile-first UI |
+| **Language** | TypeScript 5 | End-to-end type safety |
+| **Auth & Database** | Supabase Auth + PostgreSQL | Accounts, sessions & server-enforced rewards |
+| **Storage** | Supabase Storage | Avatars, mission proof & reward images |
+| **Hosting & Cron** | Vercel | Deployment & hourly mission check |
+
+---
+
+## Getting Started
+
+### Prerequisites
+
+- **Node.js** `>= 18` and **npm**
+- A [Supabase](https://supabase.com) project
+
+### Installation
 
 ```bash
+# Clone repository
 git clone https://github.com/martinwassimx/Velora-Game.git
 cd Velora-Game
-```
 
----
-
-## 2️⃣ Install Dependencies
-
-```bash
+# Install dependencies
 npm install
 ```
 
----
+### Environment Variables & Database
 
-## 3️⃣ Connect Supabase
+1. Run `supabase/migrations/001_initial.sql` in the **Supabase SQL Editor**.
+2. Copy `.env.example` to `.env.local` and fill in:
+   ```env
+   NEXT_PUBLIC_SUPABASE_URL=
+   NEXT_PUBLIC_SUPABASE_ANON_KEY=
+   SUPABASE_SERVICE_ROLE_KEY=
+   NEXT_PUBLIC_SITE_URL=http://localhost:3000
+   ```
+3. In Supabase Auth, add `http://localhost:3000/auth/callback` as a redirect URL.
 
-Create a project at [supabase.com](https://supabase.com), then run `supabase/migrations/001_initial.sql` in the SQL editor.
-
-Copy `.env.example` to `.env.local` and fill in:
-
-```bash
-NEXT_PUBLIC_SUPABASE_URL=
-NEXT_PUBLIC_SUPABASE_ANON_KEY=
-SUPABASE_SERVICE_ROLE_KEY=
-NEXT_PUBLIC_SITE_URL=http://localhost:3000
-```
-
-In Supabase Auth, add `http://localhost:3000/auth/callback` as a redirect URL.
-
----
-
-## 4️⃣ Run the App
+### Run & Promote Admin
 
 ```bash
-npm run dev
+npm run dev  # Open http://localhost:3000
 ```
 
----
-
-## 5️⃣ Open Velora
-
-```bash
-http://localhost:3000
-```
-
-Register, then make that account an admin:
+Register an account, then promote it to admin in Supabase SQL Editor:
 
 ```sql
 select set_config('app.trusted_write', 'on', true);
@@ -171,71 +158,20 @@ set role = 'admin'
 where email = 'you@example.com';
 ```
 
-Sign in again and open `/admin`.
+Sign in again and visit `/admin`.
 
 ---
 
-# 📸 Player Features
+## License
 
-- Sign up, sign in, and reset a password
-- Today's mission, XP bar, coins, and streak
-- Submit an answer and a photo
-- Daily login rewards
-- Achievements and notifications
-- Leaderboard by XP, missions, coins, or streak
-- Reward catalog
-- Add to the home screen on a phone
+All Rights Reserved © 2026 **Martin Wassim**.
 
 ---
 
-# 🛠 Admin Features
+<div align="center">
 
-- User list, roles, suspensions, and password reset
-- Create, edit, duplicate, and delete missions
-- Assign a mission to everyone or to specific players
-- Review queue with approve and reject
-- Bonus XP and bonus coins on a good answer
-- Reward cards with photos
-- Achievement editor
-- Notification sender
-- Settings and activity log
+**[Portfolio](https://www.martinx.work/) · [GitHub](https://github.com/martinwassimx) · [LinkedIn](https://www.linkedin.com/in/martin-wassim/) · [Systemize EG](https://www.systemize-eg.tech/) · [Email](mailto:martinwassims@gmail.com)**
 
----
+<sub>Built & maintained by <b>Martin Wassim</b> · © 2026</sub>
 
-# ⚙️ Tech Stack
-
-| Technology | Usage |
-|---|---|
-| Next.js 16 | App Router, server actions, API route |
-| React 19 | Interface |
-| TypeScript | Types across the app |
-| Tailwind CSS 4 | Layout and styling |
-| Supabase Auth | Accounts and sessions |
-| Supabase Postgres | Players, missions, rewards, security rules |
-| Supabase Storage | Avatars, mission photos, reward images |
-| Vercel | Hosting and the hourly mission check |
-
----
-
-# 📈 Game Numbers
-
-| Item | Value |
-|---|---|
-| Auto mission cycle | Every 24 hours |
-| Mission rotation | 16 missions |
-| Difficulties | 4 |
-| Login reward days | 7 |
-| Achievements | 7 |
-| Mission photo limit | 5 MB |
-| Avatar limit | 2 MB |
-
----
-
-# 🌍 What this project shows
-
-- A full player and admin product, not a single page
-- Server-side rewards so players cannot edit their own XP or coins
-- File uploads for mission proof and reward photos
-- A scheduled job that publishes content without a person creating it
-- A phone install flow for iPhone and Android
-- Auth, roles, reviews, and an activity log
+</div>
